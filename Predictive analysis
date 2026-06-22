@@ -1,0 +1,57 @@
+# Predictive Analytics Using Historical Data
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Sample historical data
+data = {
+    'Year': [2018, 2019, 2020, 2021, 2022, 2023],
+    'Sales': [100, 120, 130, 150, 170, 190]
+}
+
+df = pd.DataFrame(data)
+
+# Features and target
+X = df[['Year']]
+y = df['Sales']
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Predictions on test data
+y_pred = model.predict(X_test)
+
+# Model evaluation
+print("Mean Squared Error:", mean_squared_error(y_test, y_pred))
+print("R² Score:", r2_score(y_test, y_pred))
+
+# Predict future sales
+future_years = pd.DataFrame({'Year': [2024, 2025, 2026]})
+future_predictions = model.predict(future_years)
+
+print("\nFuture Predictions:")
+for year, pred in zip(future_years['Year'], future_predictions):
+    print(f"{year}: {pred:.2f}")
+
+# Visualization
+plt.scatter(df['Year'], df['Sales'], label='Historical Data')
+plt.plot(df['Year'], model.predict(X), label='Regression Line')
+plt.scatter(future_years['Year'], future_predictions, marker='x', s=100,
+            label='Future Predictions')
+
+plt.xlabel('Year')
+plt.ylabel('Sales')
+plt.title('Predictive Analytics Using Historical Data')
+plt.legend()
+plt.grid(True)
+plt.show()
